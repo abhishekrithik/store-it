@@ -29,7 +29,8 @@ const chartConfig = {
 } satisfies ChartConfig;
 
 export const Chart = ({ used = 0 }: { used: number }) => {
-  const chartData = [{ storage: "used", 10: used, fill: "white" }];
+  // ✅ fixed: use proper key instead of "10"
+  const chartData = [{ storage: used, fill: "white" }];
 
   return (
     <Card className="chart">
@@ -49,6 +50,7 @@ export const Chart = ({ used = 0 }: { used: number }) => {
               className="polar-grid"
               polarRadius={[86, 74]}
             />
+            {/* ✅ fixed: point to "storage" value */}
             <RadialBar dataKey="storage" background cornerRadius={10} />
             <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
               <Label
